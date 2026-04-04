@@ -1,0 +1,116 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pypic"
+version = "0.1.0"
+description = "PIC postprocessing package for diagnostics, polarization analysis, and visualization."
+readme = "README.md"
+authors = [
+  { name = "Cai Jie", email = "jiecai@stu.pku.edu.cn" },
+]
+maintainers = [
+  { name = "Cai Jie", email = "jiecai@stu.pku.edu.cn" },
+]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Typing :: Typed",
+]
+license = { text = "Proprietary" }
+dependencies = [
+  "lasy>=0.6",
+  "matplotlib>=3.8",
+  "numba>=0.60",
+  "numpy>=1.26",
+  "rich>=13.9",
+  "scikit-image>=0.24",
+  "scikit-learn>=1.5",
+  "scipy>=1.13",
+  "tqdm>=4.66",
+  "typer>=0.16",
+]
+requires-python = ">=3.12"
+
+[project.scripts]
+pypic = "pypic.cli:app"
+
+[dependency-groups]
+dev = [
+  { include-group = "lint" },
+  { include-group = "test" },
+  { include-group = "typecheck" },
+]
+lint = [
+  "ruff>=0.11",
+]
+test = [
+  "coverage>=7.8",
+  "pytest>=8.3",
+]
+typecheck = [
+  "ty>=0.0.1a16",
+]
+docs = [
+  "mkdocstrings-python>=1.16",
+  "zensical",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pypic"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src/pypic",
+  "/tests",
+  "/docs",
+  "/scripts",
+  "/CHANGELOG.md",
+  "/README.md",
+  "/NOTICE.md",
+  "/pyproject.toml",
+  "/justfile",
+  "/zensical.toml",
+]
+
+[tool.ty]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "UP", "W"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/pypic/plot/arrows.py" = ["B018", "E701", "E721", "E741", "F401", "I001", "UP003", "UP039"]
+
+[tool.coverage.run]
+branch = true
+parallel = true
+source = ["src/", "tests/"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 50
+exclude_also = [
+  "if TYPE_CHECKING:",
+  "if typing.TYPE_CHECKING:",
+  "@overload",
+  "@typing.overload",
+  "class .*\\bProtocol\\):",
+  "@(abc\\.)?abstractmethod",
+  "raise NotImplementedError",
+  "\\.\\.\\.",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.uv]
+package = true
+default-groups = ["dev"]
