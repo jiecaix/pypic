@@ -2,8 +2,12 @@
 
 from __future__ import annotations
 
+from typing import Any, Literal
+
 import numpy as np
 from scipy.signal import hilbert
+
+from .topology import diagnose_stokes
 
 
 def calculate_ellipse_angles(
@@ -97,8 +101,30 @@ def polarization_degree(
     return np.sqrt(q**2 + u**2 + v**2) / safe_intensity
 
 
-def get_skyrmion_number(stokes: np.ndarray) -> float:
-    """Compute the skyrmion number for a Stokes vector field."""
+def get_skyrmion_number(
+    stokes: np.ndarray,
+    *,
+    method: Literal["legacy", "solid", "fd"] = "legacy",
+    order: Literal["yx", "xy"] = "yx",
+    allow_open: bool = False,
+    **kwargs: Any,
+) -> float:
+    """Return a scalar skyrmion number for a Stokes field.
+
+    The one-argument call preserves the original nodal difference and (4,ny,nx)
+    convention, including its treatment of zero vectors. Use method="solid"
+    or "fd" for explicit physical axes, masks and polarization thresholds.
+    These methods forward kwargs to diagnose_stokes and reject warnings.
+    allow_open only permits a varying rim. Inspect diagnose_stokes directly
+    for partial domains or unresolved samples.
+    """
+    if method in ("solid", "fd"):
+        result = diagnose_stokes(stokes, order=order, **kwargs)
+        return result.charge(method, allow_open=allow_open)
+    if method != "legacy":
+        raise ValueError("method must be 'legacy', 'solid' or 'fd'")
+    if order != "yx" or allow_open or kwargs:
+        raise ValueError("Choose method='solid' or 'fd' to use new diagnostic options")
 
     stokes_vectors = np.array([stokes[1], stokes[2], stokes[3]]).transpose(2, 1, 0)
     norm = np.linalg.norm(stokes_vectors, axis=2, keepdims=True)
