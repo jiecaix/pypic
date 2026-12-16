@@ -3,6 +3,7 @@ site_name = "pypic"
 
 nav = [
   { "Home" = "index.md" },
+  { "Topology" = "topology.md" },
 ]
 
 [[project.theme.palette]]

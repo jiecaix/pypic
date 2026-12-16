@@ -8,6 +8,7 @@ This repository is maintained as an internal research-group tool. It is not publ
 
 - Resampling and coordinate transforms in `pypic.processing`
 - Polarization and particle-beam analysis in `pypic.physics`
+- [Skyrmion and meron diagnostics](docs/topology.md) for Stokes maps, vector fields and weighted particle spins
 - Scientific plotting, color mapping, and animations in `pypic.plot`
 - Modern `uv + pyproject.toml + src` project layout with CI, docs, and CLI support
 
@@ -63,7 +64,12 @@ from pypic.plot.geometry import plot_poincare_sphere
 ```bash
 pypic info
 pypic version
+pypic topology snapshot.npz --order yx
 ```
+
+Run `uv run python -m scripts.topology.examples` from the checkout to generate test inputs.
+For example, `uv run pypic topology topology-results/examples/meron.npz --order yx` gives a signed charge of +0.5.
+The original `get_skyrmion_number(S)` continues to return the legacy finite difference result.
 
 ## Author
 

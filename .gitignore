@@ -49,3 +49,6 @@ site/
 # IDE files
 # .idea/
 # .vscode/
+
+# Reproducible topology benchmark output
+/topology-results/
