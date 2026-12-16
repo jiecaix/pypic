@@ -18,7 +18,7 @@ def register(app: typer.Typer) -> None:
         table = Table(title="pypic modules")
         table.add_column("Module")
         table.add_column("Purpose")
-        table.add_row("pypic.physics", "Polarization analysis, Stokes helpers, and particle-beam analysis")
+        table.add_row("pypic.physics", "Polarization, spin, topology and particle-beam analysis")
         table.add_row("pypic.processing", "Resampling and coordinate transforms")
         table.add_row("pypic.plot", "Scientific plotting, color/style helpers, and animations")
         table.add_row("pypic.utils", "Small array utilities")
